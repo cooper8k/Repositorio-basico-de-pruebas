@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Microservicio Productos",
+    "description": "CRUD de productos. Cambia la variable baseUrl si la app no corre en localhost:8080. Al ejecutar 'Crear producto' el id creado se guarda en la variable {{id}}, que usan Obtener, Editar y Eliminar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/productos"
+          }
+        },
+        {
+          "name": "Obtener producto por id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/productos/{{id}}"
+          }
+        },
+        {
+          "name": "Crear producto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('id', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/productos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Lapiz grafito HB\",\n  \"descripcion\": \"Lapiz de madera con mina HB\",\n  \"precio\": 350\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Editar producto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/productos/{{id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Lapiz grafito 2B\",\n  \"descripcion\": \"Mina mas blanda\",\n  \"precio\": 400\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/productos/{{id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cargar datos de ejemplo",
+      "description": "Ejecuta esta carpeta con 'Run' para insertar los 10 productos de una vez.",
+      "item": [
+        { "name": "Cuaderno universitario", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Cuaderno universitario\",\n  \"descripcion\": \"100 hojas, cuadro grande\",\n  \"precio\": 2490\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Goma de borrar", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Goma de borrar\",\n  \"descripcion\": \"Goma blanca libre de PVC\",\n  \"precio\": 290\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Destacador amarillo", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Destacador amarillo\",\n  \"descripcion\": \"Punta biselada, tinta fluorescente\",\n  \"precio\": 690\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Regla 30 cm", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Regla 30 cm\",\n  \"descripcion\": \"Regla de plastico transparente\",\n  \"precio\": 890\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Mochila escolar", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Mochila escolar\",\n  \"descripcion\": \"Mochila con compartimento para notebook\",\n  \"precio\": 24990\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Calculadora cientifica", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Calculadora cientifica\",\n  \"descripcion\": \"240 funciones, pantalla de 2 lineas\",\n  \"precio\": 12990\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Tijeras", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Tijeras\",\n  \"descripcion\": \"Punta roma, mango de goma\",\n  \"precio\": 1290\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Pegamento en barra", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Pegamento en barra\",\n  \"descripcion\": \"Barra de 40 g, no toxico\",\n  \"precio\": 990\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Set de lapices de colores (sin descripcion)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Set de lapices de colores\",\n  \"precio\": 3990\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "Lapiz grafito HB", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Lapiz grafito HB\",\n  \"descripcion\": \"Lapiz de madera con mina HB\",\n  \"precio\": 350\n}", "options": { "raw": { "language": "json" } } } } }
+      ]
+    },
+    {
+      "name": "Pruebas de errores",
+      "item": [
+        { "name": "404 - Producto inexistente", "request": { "method": "GET", "url": "{{baseUrl}}/api/productos/999999" } },
+        { "name": "400 - Id no numerico", "request": { "method": "GET", "url": "{{baseUrl}}/api/productos/abc" } },
+        { "name": "400 - Falta nombre", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"descripcion\": \"Sin nombre\",\n  \"precio\": 100\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "400 - Precio no numerico", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Precio malo\",\n  \"precio\": \"abc\"\n}", "options": { "raw": { "language": "json" } } } } },
+        { "name": "400 - JSON mal formado", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/productos", "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Sin cerrar\"", "options": { "raw": { "language": "json" } } } } },
+        { "name": "405 - DELETE sin id", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/productos" } },
+        { "name": "404 - Ruta inexistente", "request": { "method": "GET", "url": "{{baseUrl}}/api/productoss" } }
+      ]
+    }
+  ]
+}

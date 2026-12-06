@@ -7,6 +7,7 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,9 +26,13 @@ import lombok.RequiredArgsConstructor;
  * respuesta con ResponseEntity, que permite controlar el codigo HTTP, las
  * cabeceras y el cuerpo (JSON) que se devuelve al cliente.
  */
-@RestController                     // Los metodos devuelven datos (JSON), no vistas HTML
-@RequestMapping("/api/productos")   // Ruta base de todos los endpoints de esta clase
-@RequiredArgsConstructor            // Lombok: inyecta el servicio por constructor
+// CORS: permite que un frontend alojado en otro dominio o puerto (ej. React en
+// localhost:5173) llame a esta API desde el navegador. "*" acepta cualquier origen;
+// en produccion conviene poner solo el dominio real del frontend.
+@CrossOrigin(origins = "*")
+@RestController // Los metodos devuelven datos (JSON), no vistas HTML
+@RequestMapping("/api/productos") // Ruta base de todos los endpoints de esta clase
+@RequiredArgsConstructor // Lombok: inyecta el servicio por constructor
 public class ProductoController {
 
     private final ProductoService service;
@@ -41,6 +46,7 @@ public class ProductoController {
     /**
      * LEER uno. GET /api/productos/{id} -> 200 OK con el producto,
      * o 404 Not Found si no existe.
+     * 
      * @PathVariable toma el {id} de la URL.
      */
     @GetMapping("/{id}")
@@ -50,8 +56,9 @@ public class ProductoController {
 
     /**
      * CREAR. POST /api/productos -> 201 Created con el producto creado.
+     * 
      * @RequestBody convierte el JSON del cuerpo de la peticion en un Producto.
-     * La cabecera Location indica la URL del nuevo recurso.
+     *              La cabecera Location indica la URL del nuevo recurso.
      */
     @PostMapping
     public ResponseEntity<Producto> crear(@RequestBody Producto producto) {

@@ -1,13 +1,12 @@
 package backend.de.pruebas.service;
 
+import backend.de.pruebas.exception.ProductoNotFoundException;
 import backend.de.pruebas.model.Producto;
 import backend.de.pruebas.repository.ProductoRepository;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -32,11 +31,12 @@ public class ProductoService {
 
     /**
      * Busca un producto por su id.
-     * Si no existe lanza una excepcion que Spring convierte en una respuesta 404 Not Found.
+     * Si no existe lanza ProductoNotFoundException, que GlobalExceptionHandler
+     * convierte en una respuesta 404 Not Found.
      */
     public Producto obtener(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+                .orElseThrow(() -> new ProductoNotFoundException(id));
     }
 
     /**
